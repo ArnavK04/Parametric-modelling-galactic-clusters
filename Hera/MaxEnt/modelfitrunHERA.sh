@@ -1,10 +1,10 @@
 #!/bin/bash
 #PBS -q workq
-#PBS -N pm_HERA_test0MaxEnt_JK1
+#PBS -N pm_HERA_test0MaxEnt_r_100.0
 #PBS -l nodes=comp1:ppn=1
 #PBS -V
 
-LOGNAME="HERA_test0MaxEnt_JK1"
+LOGNAME="HERA_test0MaxEnt_r_100.0"
 
 exec > "/home/arnav/Parametric/logfiles/logfiles/${LOGNAME}.log" 2> "/home/arnav/Parametric/logfiles/errfiles/${LOGNAME}.err"
 

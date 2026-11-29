@@ -1,6 +1,6 @@
 observation:
   modeler: LensFactory
-  lens: Hera_MaxEnt_JK_1
+  lens: Hera_MaxEnt_r_100.0
   z_d: 0.507
   reference: [0.0, 0.0]
   pixel_scale: 0.5
@@ -16,14 +16,14 @@ cosmology:
 
 source:
   from_file: true
-  source_file: /home/arnav/Parametric/Parametric-modelling-galactic-clusters/Hera/MaxEnt/HERA_images.txt
+  source_file: /home/arnav/Parametric/Parametric-modelling-galactic-clusters/Hera/MaxEnt/HERA_images_all.txt
 
 
 lens_model:
   method: MaxEnt
   multiplane: false
   total_lenses: 1
-  alpha: 1.0
+  alpha: 100.0
   lens1:
     lens: MultiPixelLens
     FOV: [200, 200]

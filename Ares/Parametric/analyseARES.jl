@@ -9,8 +9,8 @@ using Interpolations
 using FITSIO
 using LinearAlgebra
 
-path = "/home/arnav/Parametric/Ares_outputs/Ares_Parametric_20261111/"
-name = "Ares_Parametric_20261111"
+path = "/home/arnav/Parametric/Ares_outputs/Ares_Parametric_20261116/"
+name = "Ares_Parametric_20261116"
 N_constraints = 484     # 242 total images
 println("N_constrain = $N_constraints")
 clustername = "Ares"
