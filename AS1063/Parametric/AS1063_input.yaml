@@ -1,6 +1,6 @@
 observation:
   modeler: Arnav
-  lens: AS1063_Parametric_chi1
+  lens: AS1063_Parametric
   z_d: 0.3475
   reference: [342.183213, -44.530897]
   pixel_scale: 0.05
