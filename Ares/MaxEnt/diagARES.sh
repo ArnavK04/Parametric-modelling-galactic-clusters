@@ -1,10 +1,10 @@
 #!/bin/bash
 #PBS -q workq
-#PBS -N diagAres_MaxEnt_OG_20261117
+#PBS -N diagARES_MaxEnt0JK_all
 #PBS -l nodes=comp1:ppn=32
 #PBS -V
 
-LOGNAME="Ares_MaxEnt_OG_20261117_analyse"
+LOGNAME="Ares_MaxEnt_JK_all_20261130_analyse"
 
 exec > "/home/arnav/Parametric/logfiles/logfiles/${LOGNAME}.log" 2> "/home/arnav/Parametric/logfiles/errfiles/${LOGNAME}.err"
 

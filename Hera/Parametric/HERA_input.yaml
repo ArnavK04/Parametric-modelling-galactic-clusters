@@ -1,6 +1,6 @@
 observation:
   modeler: ArnavK
-  lens: Hera_Parametric
+  lens: Hera_Parametric_JK_1
   z_d: 0.507
   reference: [0.0, 0.0]
   pixel_scale: 0.05
@@ -83,7 +83,7 @@ lens_model:
       ref_sigma: 
         value: 100.0
         range: [50.0, 200.0]
-      ref_core: 0.0
+      ref_core: 0.05
       ref_cut: 
         value: 20.0
         range: [1.0, 100.0]

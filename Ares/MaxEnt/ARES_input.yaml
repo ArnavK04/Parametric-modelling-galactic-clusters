@@ -1,6 +1,6 @@
 observation:
   modeler: LensFactory
-  lens: Ares_MaxEnt_OG
+  lens: Ares_MaxEnt_JK_1
   z_d: 0.5
   reference: [0.0, 0.0]
   pixel_scale: 0.5
@@ -16,7 +16,7 @@ cosmology:
 
 source:
   from_file: true
-  source_file: /home/arnav/Parametric/Parametric-modelling-galactic-clusters/Ares/Parametric/ARES_images.txt
+  source_file: /home/arnav/Parametric/Parametric-modelling-galactic-clusters/Ares/MaxEnt/ARES_images.txt
 
 
 lens_model:
@@ -29,9 +29,9 @@ lens_model:
     FOV: [240, 240]
     pixel_scale: 0.5
     default_map:
-      type: uniform
-      value: 0.5
-      #file: /home/arnav/Parametric/Ares_outputs/Ares_Parametric_20261116/AresParametric_maps.jld2
+      type: custom
+      #value: 0.5
+      file: /home/arnav/Parametric/Ares_outputs/Ares_Parametric_20261116/AresParametric_maps.jld2
     
 
 sampling:

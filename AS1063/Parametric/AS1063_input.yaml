@@ -1,0 +1,102 @@
+observation:
+  modeler: Arnav
+  lens: AS1063_Parametric_chi1
+  z_d: 0.3475
+  reference: [342.183213, -44.530897]
+  pixel_scale: 0.05
+  FOV: [150, 150]
+
+cosmology:
+  H0: 72.0
+  Omega_m0: 0.24
+  Omega_r0: 0.00
+  Omega_w0: 0.76
+
+source:
+  from_file: true
+  source_file: /home/arnav/Parametric/Parametric-modelling-galactic-clusters/AS1063/AS1063_images_full.txt
+
+lens_model:
+  method: Parametric
+  multiplane: false
+  total_lenses: 4
+  lens1:
+    lens: aNFWLens
+    x_c: 
+      value: 342.183213
+      range: [-2, 2]
+    y_c: 
+      value: -44.530897
+      range: [-2, 2]
+    mass:
+      value: 15
+      range: [13, 16]
+    c:
+      value: 5.0
+      range: [3.0, 12.0]
+    eps:
+      value: 0.3
+      range: [0.1, 0.7]
+    pa:
+      value: 140.0
+      range: [0, 180.0]
+  lens2:
+    lens: aNFWLens
+    x_c: 342.216205
+    y_c: -44.518392
+    mass:
+      value: 14
+      range: [13, 15]
+    c:
+      value: 5.0
+      range: [3.0, 15.0]
+    eps:
+      value: 0.3
+      range: [0.1, 0.7]
+    pa:
+      value: 0.0
+      range: [-80, 80.0]
+  lens3:
+    lens: ExternalEffects
+    kappa: 0.0
+    gamma:
+      value: 0.2
+      range: [0.0, 0.4]
+    angle:
+      value: 45.0
+      range: [0.0, 90.0]    
+  lens4:
+    lens: MultiPJELens
+    from_file: true
+    galaxy_file: /home/arnav/Parametric/Parametric-modelling-galactic-clusters/AS1063/Parametric/AS1063_cluster_gals.txt
+    scaling_relation:
+      ref_mag: 19.6538
+      ref_sigma:
+        value: 100.0
+        range: [100.0, 500.0]
+      ref_core: 0.02
+      ref_cut: 
+        value: 5.0
+        range: [0.1, 100.0]
+      slope_sigma: 0.25
+      slope_core: 0.50
+      slope_cut: 0.50
+
+sampling:
+  scheme: SourcePlane
+  verbose: true
+  optimizer:
+    enabled: true
+    Parametric:
+      convergence:
+        run_mode: random
+        n_runs: 10000
+        tolerance: 1E-4
+    NM:
+      iterations: 100000
+      tolerance: 1e-6
+  mcmc:
+    enabled: true
+    AIES:
+      n_chains: 48
+      n_steps: 1000000

@@ -223,6 +223,8 @@ function main()
 
             last_lens, last_F = LensModel.get_best_model("$(path)$(name).jld2", run = :last)
             println("Last target function is : $(last_F)")
+            last_lens_all, last_F_all = LensModel.get_best_model(all_systems_jldfile, run = :last)
+            println("Last Target function with all systems included: $(last_F_all)")
 
             # Common quantities
             FOV = model.observation.FOV
@@ -286,6 +288,7 @@ function main()
 
             mag_plot = time()
             last_mag9 = Lenses.get_magnification_image(last_lens, x_grid, y_grid, adis_9)
+            last_mag_all9 = Lenses.get_magnification_image(last_lens_all, x_grid, y_grid, adis_9)
 
             mag_fig, mag_axes = Lenses.plot_sky(0.5*FOV[1], 0.5*FOV[2], figure_size = (500, 400))
             hm = heatmap!(mag_axes, x_grid[:,1], y_grid[1,:], abs.(last_mag9), colormap = :turbo, colorrange = (0,100))
@@ -294,6 +297,21 @@ function main()
             ylims!(mag_axes, -Y_lim_plot, Y_lim_plot)
             save("$(path)$(name)_last_magnification_map.png", mag_fig)
             println("magnification maps plotted in $(time() - mag_plot) sec")
+
+            mgdiff_fig, mgdiff_axes = Lenses.plot_sky(0.5*FOV[1], 0.5*FOV[2], figure_size = (600, 400))
+            hm = heatmap!(mgdiff_axes, x_grid[:,1], y_grid[1,:], (last_mag9 .- last_mag_all9)./last_mag_all9, colormap = :BrBG, colorrange = (-0.1, 0.1))
+            cb = Colorbar(mgdiff_fig[1,2], hm; label = L"\frac{\mu_{k} - \mu_{all}}{\mu_{all}}")
+            makiepts_all = add_clusterimages(model_all)
+            makiepts_ex = add_clusterimages(model)
+            scatter!(mgdiff_axes, makiepts_all, color=:red, markersize=3)
+            scatter!(mgdiff_axes, makiepts_ex, color=:blue, markersize=3)
+            xlims!(mgdiff_axes, -X_lim_plot, X_lim_plot)
+            ylims!(mgdiff_axes, -Y_lim_plot, Y_lim_plot)
+            if jackknife_flag
+                save("$(path)$(name)_last_mag_JKdifference_$(item)_map.png", mgdiff_fig)
+            elseif r_factor_flag
+                save("$(path)$(name)_last_mag_r_difference_$(item)_map.png", mgdiff_fig)
+            end
 
             # Plot runs stats
             n = eachindex(runs)
@@ -427,7 +445,7 @@ function main()
                     time_delays = get_time_delays_all(model, last_lens, adis, x_grid, y_grid, cosmo)
                     
                     #save all important arrays.
-                    jldsave("$(path)$(name)_finalarrays.jld2";
+                    jldsave("$(path)$(name)_finalarrays_w_td.jld2";
                         kappa9 = last_kappa9,
                         prior9 = last_prior9,
                         mag9 = last_mag9,
@@ -439,6 +457,19 @@ function main()
                         centers2 = centers2,
                         profile2 = profile2
                     )
+                else
+                    #save all important arrays except time delays
+                    jldsave("$(path)$(name)_finalarrays.jld2";
+                        kappa9 = last_kappa9,
+                        prior9 = last_prior9,
+                        mag9 = last_mag9,
+                        kappa_finefits = kappa_finefits,
+                        mag_finefits = mag_finefits,
+                        centers1 = centers1,
+                        profile1 = profile1,
+                        centers2 = centers2,
+                        profile2 = profile2
+                    )                    
                 end
             end
 
